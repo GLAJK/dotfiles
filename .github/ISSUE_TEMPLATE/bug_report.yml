@@ -1,0 +1,71 @@
+name: Bug report
+description: Something failed or behaved unexpectedly
+title: '[Bug]: '
+labels:
+- bug
+body:
+- type: markdown
+  attributes:
+    value: 'Thanks for reporting a problem. A few details make it much easier to reproduce.
+
+
+      For security issues, please do **not** use this form: see the security policy instead.'
+- type: input
+  id: version
+  attributes:
+    label: Version
+    description: Output of `./install.sh --version`
+    placeholder: 1.0.0
+  validations:
+    required: true
+- type: dropdown
+  id: release
+  attributes:
+    label: Operating system
+    options:
+    - Debian
+    - Fedora
+    - WSL
+    - Termux
+    - Windows
+    - Other
+  validations:
+    required: true
+- type: dropdown
+  id: step
+  attributes:
+    label: Where did it go wrong?
+    options:
+    - install.sh user
+    - install.sh system
+    - install.ps1 (Windows)
+    - bash configuration
+    - fastfetch configuration
+    - kitty configuration
+    - PowerShell profile
+    - GRUB or zram settings
+    - Not sure
+  validations:
+    required: true
+- type: textarea
+  id: what
+  attributes:
+    label: What happened?
+    description: What did you run, what did you expect, and what happened instead?
+  validations:
+    required: true
+- type: textarea
+  id: output
+  attributes:
+    label: Terminal output
+    description: Paste the full output, including the error message.
+    render: shell
+  validations:
+    required: true
+- type: checkboxes
+  id: checks
+  attributes:
+    label: Before submitting
+    options:
+    - label: I searched the existing issues for this problem.
+      required: true
